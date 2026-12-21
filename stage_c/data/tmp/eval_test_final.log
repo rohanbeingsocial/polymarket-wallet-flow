@@ -1,0 +1,123 @@
+
+Per-cutoff Spearman (primary: all-wallet net_10_7d across open markets)
+model               R0     R1      M      A     W1     W2    W2d  A_run2  A_sealed  M_run2  M_sealed  PWX_n100_k10  PW_n100_k100  PW_n100_k100_run2  R0_run2  R0_sealed    W2X  W2_run2  W2_sealed  cand$cov  cand_pair|net|cov  oracle_cand  markets
+fold T                                                                                                                                                                                                                                               
+aug  2026-08-03  0.227  0.222  0.339  0.321  0.279  0.357  0.265   0.330     0.313   0.345     0.345         0.319         0.303              0.300    0.227      0.227  0.353    0.356      0.357     0.684              0.714        0.772     3098
+     2026-08-10  0.257  0.207  0.371  0.342  0.256  0.370  0.259   0.351     0.328   0.365     0.365         0.298         0.338              0.339    0.257      0.257  0.352    0.368      0.370     0.765              0.781        0.819     2925
+     2026-08-17  0.255  0.150  0.296  0.316  0.215  0.346  0.231   0.336     0.323   0.299     0.299         0.284         0.321              0.320    0.255      0.255  0.346    0.347      0.339     0.816              0.844        0.805     3117
+     2026-08-24  0.249  0.166  0.412  0.341  0.266  0.399  0.286   0.355     0.370   0.420     0.420         0.315         0.370              0.370    0.249      0.249  0.383    0.395      0.394     0.745              0.738        0.816     3146
+     2026-08-31  0.221  0.149  0.367  0.366  0.221  0.398  0.327   0.386     0.374   0.385     0.385         0.345         0.346              0.348    0.221      0.221  0.378    0.392      0.392     0.711              0.732        0.790     3824
+jul  2026-07-06  0.134  0.096  0.239  0.205  0.184  0.253  0.091   0.229     0.212   0.236     0.236         0.206         0.226              0.231    0.134      0.134  0.255    0.265      0.261     0.685              0.691        0.793     2858
+     2026-07-13  0.121  0.112  0.315  0.265  0.160  0.319  0.184   0.280     0.280   0.317     0.317         0.285         0.290              0.288    0.121      0.121  0.314    0.325      0.323     0.801              0.807        0.801     3143
+     2026-07-20  0.180  0.128  0.311  0.252  0.177  0.312  0.169   0.280     0.264   0.307     0.307         0.255         0.304              0.303    0.180      0.180  0.312    0.316      0.310     0.700              0.699        0.748     3281
+     2026-07-27  0.241  0.186  0.415  0.386  0.286  0.375  0.263   0.414     0.381   0.389     0.389         0.376         0.380              0.371    0.241      0.241  0.366    0.373      0.395     0.633              0.628        0.766     3398
+jun  2026-06-01  0.290  0.198  0.408  0.320  0.308  0.393  0.341   0.326     0.327   0.412     0.412         0.373         0.379              0.386    0.290      0.290  0.390    0.401      0.388     0.639              0.664        0.748     2786
+     2026-06-08  0.229  0.175  0.341  0.273  0.257  0.359  0.285   0.278     0.273   0.350     0.350         0.329         0.322              0.318    0.229      0.229  0.355    0.356      0.364     0.648              0.697        0.786     2723
+     2026-06-15  0.270  0.151  0.385  0.312  0.245  0.409  0.353   0.323     0.304   0.401     0.401         0.345         0.358              0.361    0.270      0.270  0.409    0.415      0.405     0.648              0.650        0.817     2657
+     2026-06-22  0.272  0.106  0.457  0.339  0.257  0.402  0.352   0.355     0.352   0.450     0.450         0.313         0.363              0.367    0.272      0.272  0.412    0.423      0.410     0.656              0.663        0.739     2714
+     2026-06-29  0.281  0.115  0.375  0.287  0.241  0.350  0.309   0.294     0.291   0.373     0.373         0.315         0.314              0.315    0.281      0.281  0.331    0.358      0.353     0.734              0.761        0.734     3232
+sep  2026-09-07  0.186  0.143  0.259  0.271  0.204  0.315  0.129   0.270     0.277   0.254     0.254         0.306         0.298              0.301    0.186      0.186  0.297    0.315      0.308     0.739              0.730        0.806     3270
+     2026-09-14  0.215  0.193  0.282  0.277  0.272  0.343  0.138   0.290     0.294   0.266     0.266         0.280         0.300              0.302    0.215      0.215  0.344    0.351      0.346     0.766              0.773        0.835     3346
+  cand$cov / cand_pair|net|cov: candidate share of taker-active pairs' $ / of the sum of each pair's |net| (not signed market-wide net); oracle_cand: Spearman of the candidates' actual net vs all-wallet net
+
+Fold means
+
+  spearman
+model      R0     R1      M      A     W1     W2    W2d  A_run2  A_sealed  M_run2  M_sealed  PWX_n100_k10  PW_n100_k100  PW_n100_k100_run2  R0_run2  R0_sealed    W2X  W2_run2  W2_sealed
+fold                                                                                                                                                                                     
+aug     0.242  0.179  0.357  0.337  0.248  0.374  0.274   0.351     0.341   0.363     0.363         0.312         0.336              0.335    0.242      0.242  0.362    0.372      0.370
+jul     0.169  0.131  0.320  0.277  0.202  0.315  0.177   0.301     0.284   0.312     0.312         0.280         0.300              0.298    0.169      0.169  0.312    0.320      0.322
+jun     0.269  0.149  0.393  0.306  0.262  0.383  0.328   0.315     0.309   0.397     0.397         0.335         0.347              0.349    0.269      0.269  0.379    0.391      0.384
+sep     0.200  0.168  0.271  0.274  0.238  0.329  0.133   0.280     0.286   0.260     0.260         0.293         0.299              0.301    0.200      0.200  0.320    0.333      0.327
+pooled  0.227  0.156  0.348  0.305  0.239  0.356  0.249   0.319     0.310   0.348     0.348         0.309         0.326              0.326    0.227      0.227  0.350    0.360      0.357
+
+  spearman_event
+model      R0     R1      M      A     W1     W2    W2d  A_run2  A_sealed  M_run2  M_sealed  PWX_n100_k10  PW_n100_k100  PW_n100_k100_run2  R0_run2  R0_sealed    W2X  W2_run2  W2_sealed
+fold                                                                                                                                                                                     
+aug     0.295  0.255  0.417  0.386  0.382  0.437  0.387   0.412     0.402   0.423     0.423         0.353         0.369              0.374    0.295      0.295  0.414    0.442      0.434
+jul     0.264  0.256  0.427  0.375  0.343  0.374  0.306   0.373     0.375   0.413     0.413         0.273         0.303              0.299    0.264      0.264  0.367    0.364      0.382
+jun     0.344  0.212  0.470  0.375  0.378  0.427  0.430   0.392     0.383   0.484     0.484         0.378         0.386              0.400    0.344      0.344  0.453    0.455      0.447
+sep     0.248  0.247  0.313  0.346  0.349  0.391  0.279   0.358     0.370   0.315     0.315         0.343         0.337              0.336    0.248      0.248  0.394    0.391      0.398
+pooled  0.297  0.241  0.423  0.375  0.367  0.412  0.367   0.389     0.385   0.426     0.426         0.339         0.354              0.359    0.297      0.297  0.412    0.420      0.420
+
+  spearman_cand_target
+model      R0     R1      M      A     W1     W2    W2d  A_run2  A_sealed  M_run2  M_sealed  PWX_n100_k10  PW_n100_k100  PW_n100_k100_run2  R0_run2  R0_sealed    W2X  W2_run2  W2_sealed
+fold                                                                                                                                                                                     
+aug     0.220  0.179  0.284  0.286  0.260  0.321  0.252   0.300     0.293   0.284     0.284         0.274         0.302              0.303    0.220      0.220  0.321    0.324      0.320
+jul     0.148  0.133  0.237  0.238  0.224  0.275  0.170   0.255     0.242   0.231     0.231         0.242         0.256              0.257    0.148      0.148  0.276    0.283      0.282
+jun     0.232  0.132  0.279  0.268  0.250  0.330  0.290   0.274     0.268   0.281     0.281         0.280         0.290              0.294    0.232      0.232  0.332    0.337      0.331
+sep     0.188  0.169  0.233  0.267  0.252  0.316  0.151   0.274     0.275   0.224     0.224         0.285         0.288              0.291    0.188      0.188  0.310    0.315      0.311
+pooled  0.202  0.152  0.264  0.266  0.247  0.312  0.231   0.277     0.270   0.262     0.262         0.269         0.285              0.287    0.202      0.202  0.312    0.317      0.313
+
+  dwd
+model      R0     R1      M      A     W1     W2    W2d  A_run2  A_sealed  M_run2  M_sealed  PWX_n100_k10  PW_n100_k100  PW_n100_k100_run2  R0_run2  R0_sealed    W2X  W2_run2  W2_sealed
+fold                                                                                                                                                                                     
+aug     0.531  0.260  0.563  0.652  0.605  0.562  0.410   0.652     0.614   0.536     0.536         0.448         0.468              0.460    0.531      0.531  0.517    0.561      0.529
+jul     0.528  0.341  0.515  0.444  0.522  0.444  0.407   0.486     0.436   0.520     0.520         0.534         0.451              0.531    0.528      0.528  0.553    0.446      0.451
+jun     0.669  0.342  0.707  0.308  0.738  0.705  0.671   0.311     0.312   0.686     0.686         0.762         0.736              0.760    0.669      0.669  0.756    0.781      0.754
+sep     0.340  0.520  0.362  0.003  0.042  0.029  0.000   0.006     0.006   0.361     0.361         0.022         0.015              0.017    0.340      0.340  0.036    0.031      0.022
+pooled  0.550  0.338  0.571  0.411  0.556  0.511  0.440   0.423     0.399   0.557     0.557         0.514         0.491              0.516    0.550      0.550  0.540    0.535      0.517
+
+PRIMARY, CONFIRMATORY (pre-registered): W2_sealed, frozen on may: W2_sealed vs {'jun': 'M_sealed', 'jul': 'M_sealed', 'aug': 'M_sealed', 'sep': 'A_sealed'}
+  pooled mean Spearman difference +0.0060 (per-cutoff sd 0.0245, 16 cutoffs)
+  95% CI, events resampled over the whole test period: [-0.0054, +0.0184]
+  95% CI, circular blocks of 4 consecutive test weeks:   [-0.0036, +0.0144]
+  bar: >= +0.05 with both CIs above 0 -> NO CLEAR DIFFERENCE (a CI includes 0)
+  disclosure: 2026-08-03 is not untouched test data -- phase 1 used it to design candidate generation (topic floor, coverage)
+  without those cutoffs: pooled difference +0.0057 (15 cutoffs)
+  secondary (ML_PLAN): beats R0 by fold mean in 4 of 4 folds: {'jun': True, 'jul': True, 'aug': True, 'sep': True}
+
+EXPLORATORY comparison 1: PW_n100_k100_run2, frozen on may: PW_n100_k100_run2 vs {'jun': 'M_run2', 'jul': 'M_run2', 'aug': 'M_run2', 'sep': 'A_run2'}
+  pooled mean Spearman difference -0.0242 (per-cutoff sd 0.0298, 16 cutoffs)
+  95% CI, events resampled over the whole test period: [-0.0367, -0.0114]
+  95% CI, circular blocks of 4 consecutive test weeks:   [-0.0408, -0.0107]
+  bar: >= +0.05 with both CIs above 0 -> WORSE
+  disclosure: 2026-08-03 is not untouched test data -- phase 1 used it to design candidate generation (topic floor, coverage)
+  without those cutoffs: pooled difference -0.0229 (15 cutoffs)
+
+  does per-wallet fitting add to the shared model? PW_n100_k100_run2 vs W2_run2 (same run): PW_n100_k100_run2 vs W2_run2
+  pooled mean Spearman difference -0.0335 (per-cutoff sd 0.0167, 16 cutoffs)
+  95% CI, events resampled over the whole test period: [-0.0419, -0.0251]
+  95% CI, circular blocks of 4 consecutive test weeks:   [-0.0411, -0.0267]
+  check: both CIs above 0 -> WORSE
+  disclosure: 2026-08-03 is not untouched test data -- phase 1 used it to design candidate generation (topic floor, coverage)
+  without those cutoffs: pooled difference -0.0320 (15 cutoffs)
+
+EXPLORATORY comparison 2: W2X: W2X vs {'jun': 'M', 'jul': 'M', 'aug': 'M', 'sep': 'A'}
+  pooled mean Spearman difference +0.0010 (per-cutoff sd 0.0335, 16 cutoffs)
+  95% CI, events resampled over the whole test period: [-0.0125, +0.0139]
+  95% CI, circular blocks of 4 consecutive test weeks:   [-0.0113, +0.0143]
+  bar: >= +0.05 with both CIs above 0 -> NO CLEAR DIFFERENCE (a CI includes 0)
+  disclosure: 2026-08-03 is not untouched test data -- phase 1 used it to design candidate generation (topic floor, coverage)
+  without those cutoffs: pooled difference +0.0001 (15 cutoffs)
+
+  does cross-market history add to the shared model? W2X vs W2 (same run): W2X vs W2
+  pooled mean Spearman difference -0.0065 (per-cutoff sd 0.0091, 16 cutoffs)
+  95% CI, events resampled over the whole test period: [-0.0107, -0.0020]
+  95% CI, circular blocks of 4 consecutive test weeks:   [-0.0109, -0.0025]
+  check: both CIs above 0 -> WORSE
+  disclosure: 2026-08-03 is not untouched test data -- phase 1 used it to design candidate generation (topic floor, coverage)
+  without those cutoffs: pooled difference -0.0067 (15 cutoffs)
+
+EXPLORATORY comparison 3: PWX_n100_k10, frozen on may: PWX_n100_k10 vs {'jun': 'M', 'jul': 'M', 'aug': 'M', 'sep': 'A'}
+  pooled mean Spearman difference -0.0398 (per-cutoff sd 0.0414, 16 cutoffs)
+  95% CI, events resampled over the whole test period: [-0.0546, -0.0251]
+  95% CI, circular blocks of 4 consecutive test weeks:   [-0.0596, -0.0198]
+  bar: >= +0.05 with both CIs above 0 -> WORSE
+  disclosure: 2026-08-03 is not untouched test data -- phase 1 used it to design candidate generation (topic floor, coverage)
+  without those cutoffs: pooled difference -0.0411 (15 cutoffs)
+
+  does per-wallet fitting add to the cross-market shared model? PWX_n100_k10 vs W2X (same run): PWX_n100_k10 vs W2X
+  pooled mean Spearman difference -0.0409 (per-cutoff sd 0.0293, 16 cutoffs)
+  95% CI, events resampled over the whole test period: [-0.0509, -0.0312]
+  95% CI, circular blocks of 4 consecutive test weeks:   [-0.0510, -0.0311]
+  check: both CIs above 0 -> WORSE
+  disclosure: 2026-08-03 is not untouched test data -- phase 1 used it to design candidate generation (topic floor, coverage)
+  without those cutoffs: pooled difference -0.0413 (15 cutoffs)
+
+Determinism: W2 re-run vs sealed run 1, per-cutoff |Spearman gap| mean 0.0055, max 0.0195
+
+4 comparisons against the best non-wallet model: 1 primary, confirmatory (pre-registered first), 3 exploratory (pre-registered in SS8 before any test score was opened).
+Only the primary comparison can support the claim that wallet information helps. An exploratory model clearing the bar makes it a candidate for a fresh forward test; it cannot turn a primary failure into a success (phase2_prereg.md change log, 2026-09-27 review).
+
+wrote D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\data\preds\eval_jun_jul_aug_sep.json

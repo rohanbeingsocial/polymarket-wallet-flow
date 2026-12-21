@@ -1,0 +1,515 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage[round,authoryear]{natbib}
+\usepackage{setspace}
+\usepackage[colorlinks=true,citecolor=blue!60!black,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\graphicspath{{figures/}}
+\newcommand{\cent}{\textcent}
+
+\title{Do Wallet Identities Forecast Order Flow?\\ Pre-Registered Evidence from Polymarket}
+
+\author{Rohan Deogaonkar\\[2pt]\normalsize Independent Researcher\\\normalsize\href{mailto:rohandeogaonkar.9@gmail.com}{\texttt{rohandeogaonkar.9@gmail.com}}}
+
+\date{December 2026}
+
+\begin{document}
+\begin{titlepage}
+\maketitle\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+On-chain prediction markets publish every fill with a pseudonymous wallet attached, which invites the idea that knowing \emph{who} is trading should help forecast \emph{where} order flow goes next.
+We test that idea on Polymarket's finance markets using 34.8 million fill records across 56,073 markets (September 2023 to September 2026).
+For every wallet and open market we predict whether the wallet will take liquidity in the next seven days, on which side and for how much, and we sum these predictions into a forecast of each market's net taker flow.
+The evaluation plan, the pass mark and the model choice were fixed on a design month before any of the four test months (June to September 2026) was scored.
+The wallet-level components work: the entry model places 89--93\% of next week's traders in its top 100 per market, against 44--56\% for a ``traded this event before'' rule.
+The summed forecast does not: it beats a model that sees only market features by $+0.006$ in mean Spearman correlation (bar $+0.05$; 95\% confidence intervals $[-0.005, +0.018]$ by event and $[-0.004, +0.014]$ by week block).
+Post-test diagnostics locate the gap in the signed amount.
+The amount model's side is right on 67.4\% of active pairs, only 3.3 points (95\% CI 2.1 to 4.5) above a rule that assumes each wallet repeats its usual YES/NO habit.
+Meanwhile, the largest 10\% of active wallet--market pairs carry 87\% of the net dollars.
+A preliminary study, run before the forecasting work, finds that wallets selected on past edge do not outperform the full pool after realistic latency, and that measured round-trip costs exceed the post-trade price drift.
+We release code and the full sequence of dated design decisions.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} prediction markets; order flow; market microstructure; wallet identity; pre-registration; negative results;
+Polymarket.\\
+\textbf{JEL:} G14, G17, C53, C58.
+\end{titlepage}
+\onehalfspacing
+
+\section{Introduction}
+
+A blockchain prediction market is unusual among trading venues in that its full trade record, with a persistent account identifier on each fill, is public.
+On Polymarket, anyone can see that a given wallet bought \$4,000 of YES on a Federal Reserve decision market, how it traded the previous meeting, and whether it tends to bet on easing or tightening.
+Commercial dashboards and copy-trading tools are built on the premise that this information is valuable: if a small group of accounts trades well, or if account behaviour is habitual enough to anticipate, then identity should help predict the market.
+
+This paper tests a specific form of that premise.
+Rather than asking whether a particular wallet is skilled, we ask whether account-level knowledge can forecast \emph{aggregate} order flow.
+For every wallet and every open finance market at a weekly cutoff, a model predicts three things: whether the wallet will trade the market as a taker in the next seven days, on which side, and for how many dollars.
+Summing those predictions across wallets gives a predicted net taker flow for each market.
+The question is whether this bottom-up forecast ranks markets by next week's net buying better than a model that sees only market-level features such as price, recent volume and recent flow.
+
+We fixed the evaluation before looking at any test result.
+A written plan specified the target, the opponent models, the metric, two resampling schemes for uncertainty, and a pass mark of $+0.05$ in mean Spearman correlation over the strongest non-wallet model.
+One month (May 2026) was reserved for choosing among model variants, and four later months were held back as the test.
+The test scores were computed once, after every model had been frozen.
+
+The result is negative.
+The chosen wallet model (W2, a two-stage LightGBM) reaches a pooled Spearman correlation of 0.357 against 0.348 for the market-only model, a difference of $+0.006$ whose confidence intervals include zero under both resampling schemes.
+Per-wallet models and cross-category trading histories, tested as pre-declared exploratory variants, do no better and in two cases do measurably worse.
+This is not because the wallet-level models fail.
+They identify who will trade far better than simple rules, and their direction forecasts beat the best rule-based log-loss in every test week.
+The failure is in aggregation: knowing who will show up does not translate into knowing how much money will arrive on which side.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+    \item A pre-registered, out-of-sample test of whether wallet-level forecasts of participation, side and size, summed to the market level, improve on market-only forecasts of weekly net taker flow. To our knowledge this aggregation question has not been tested before (Section~\ref{sec:related}).
+    \item A decomposition of the failure. Entry prediction is strong and calibrated in aggregate. The signed amount model adds 3.3 percentage points of sign accuracy over a wallet-habit rule. Net dollars are concentrated in a few pairs, and the model cannot tell in advance which active pairs will be large. An oracle substitution shows where the remaining headroom sits.
+    \item A preliminary copy-trading study with three controls that we found necessary: a realistic 60-second entry delay, a placebo hour on the same token, and exclusion of trades close to market resolution. It reports measured round-trip costs from 508 live order books.
+    \item A list of data pitfalls in the public Polymarket interfaces, each of which produced a spurious positive result before it was found.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work.
+Section~\ref{sec:data} describes the market and the data.
+Section~\ref{sec:prelim} reports the preliminary copy-trading study.
+Section~\ref{sec:design} gives the forecasting design and Section~\ref{sec:results} the registered results.
+Section~\ref{sec:diag} reports post-test diagnostics, which are exploratory.
+Section~\ref{sec:limits} states what the evidence does not show.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Prediction markets and informed trading.}
+Prediction market prices are commonly read as probabilities aggregated from dispersed information \citep{wolfers2004}.
+Classic microstructure models explain how informed order flow moves prices \citep{kyle1985,glosten1985}.
+Recent work exploits Polymarket's public ledger at scale.
+\citet{gomezcram2026} use every Polymarket trade from January 2023 to December 2025 and classify accounts with an event-level sign-randomisation test of profits. About 3.2\% of accounts are skilled, and 42\% of them are classified as skilled again on a disjoint, randomly drawn half of the events. The order imbalance of the skilled group predicts final outcomes and the next price change, and their volume predicts smaller pricing errors. Their skill measure rewards consistent profit from any source, including liquidity provision: maker fills make up 57\% of the skilled accounts' volume.
+\citet{nechepurenko2026leakage} compares account-level and market-level approaches to detecting informed trading.
+\citet{kampakis2026efficient} study 766 million Polymarket trades and find that a leakage-controlled gradient-boosting model does not outperform the market price as a forecast of outcomes, and that the taker strategies they examine lose money after fees and half-spreads.
+\citet{schneider2026} combine Polymarket trades with order books and find that price moves after large orders depend on displayed depth, that adding signed order flow to the price does not improve out-of-time forecast loss, and that wallet-level settlement outcomes do not support broad persistent trader alpha.
+
+\paragraph{Microstructure measurement.}
+\citet{dubach2026anatomy} document spreads, depth and price impact on a pre-registered panel of Polymarket order books, and show that trade direction inferred from the public order-book feed agrees poorly with on-chain settlement.
+\citet{dubach2026direction} matches the trade prints of the platform's public WebSocket feed to the taker legs of on-chain settlement and finds that the reported side never disagrees on 24.5 million matched pairs.
+\citet{tsang2026anatomy} show that naive aggregation of settlement logs overstates Polymarket volume because outcome shares are minted and burned inside ordinary trades, and that net buying in the 2024 presidential market was concentrated in a few accounts.
+Our trade sides and taker flags come from the platform's per-fill trade records rather than from inferred book changes, and our flows count taker dollars only (Section~\ref{sec:data}).
+
+\paragraph{Wallet identity as a predictor.}
+On the Hyperliquid perpetuals exchange, \citet{ding2026identity} and \citet{zhai2026identity} report that features describing the activity of historically well-timed wallets raise the out-of-sample $R^2$ of one-second return forecasts beyond an anonymous order-book benchmark.
+Their horizon is seconds and their target is the price.
+Ours is a week and our target is flow, and at that horizon we find no gain over market features.
+On Polymarket itself, BehaviorBench \citep{yang2026behaviorbench} asks language models to predict a wallet's final position or next trade from its history, and finds that personalisation helps relative to a non-personalised baseline.
+That benchmark evaluates individual predictions; it does not aggregate them into a market forecast or compare against market-only models.
+\citet{cardozo2026longshot} find that a wallet's past purchases at extreme prices strongly predict its future purchases there, while recurrent buyers do not account for a disproportionate share of returns. Predictable behaviour and useful information are different things, a distinction our results also draw.
+
+\paragraph{Copy trading and persistence.}
+\citet{jia2026smart} screen Polymarket wallets for ``smart money'', test next-week profitability persistence, and run a small paper-and-live copy-trading experiment that does not establish consistent profitability.
+\citet{peng2026blowups} is a pre-registered study of copy-trading risk on Hyperliquid with a negative result.
+The mutual-fund literature has long found weak persistence of manager performance \citep{carhart1997}.
+Our preliminary study (Section~\ref{sec:prelim}) adds a placebo control, a resolution-proximity filter and measured costs to the copy-trading question.
+On the surface it differs from \citet{gomezcram2026}; Section~\ref{sec:limits} discusses how the two can be reconciled.
+
+\paragraph{Pre-registration and multiple testing.}
+We follow the logic of pre-registration \citep{nosek2018} and the concern in empirical finance about the number of specifications tried before a result is reported \citep{harvey2016}.
+Leakage in temporal prediction tasks is a known source of false positives \citep{kaufman2012leakage}.
+
+\section{Market and data}\label{sec:data}
+
+\subsection{Polymarket}
+Polymarket lists binary contracts that pay \$1 if an event occurs.
+Trading runs on a central limit order book whose matches settle on the Polygon blockchain.
+Each match has a taker, whose order executes immediately against resting liquidity, and one or more makers.
+Markets that share a question with several mutually exclusive answers (for example, the size of a rate change at one Federal Reserve meeting) are grouped into events.
+A new fee model arrived with an exchange upgrade on 28 April 2026 \citep{dubach2026direction}; earlier trading in our sample largely took place without fees \citep{gomezcram2026}. When we measured trading costs (September 2026), takers paid a fee per share of $r \cdot p(1-p)$ on each crossing, where $p$ is the price and $r$ is a category rate (0.04 on most finance markets and 0.05 on economics markets, including Federal Reserve decisions); makers paid no fee.
+
+\subsection{Data}
+We use the platform's public data interface and query it by market rather than by wallet.
+Requesting every fill on every market, rather than the histories of wallets on a leaderboard, includes accounts that later stopped trading, so the sample does not suffer from survivorship by construction.
+The finance sample contains 56,073 markets in 14,342 events, of which 52,328 had closed by the end of the sample.
+It holds 34,773,492 fill records from 1,032,870 wallets between 26 September 2023 and 25 September 2026, of which 14,124,485 are taker fills.
+Each record carries the wallet, the market, the outcome token, buy or sell, price, size, timestamp and the taker flag.
+We sign flow in YES terms: buying YES or selling NO counts as positive, and selling YES or buying NO as negative.
+Market metadata (event grouping, tags, end dates, fee rates, outcomes) comes from the platform's market catalogue.
+Resolution status was checked against the oracle record: of 52,290 finance markets whose outcomes enter point-in-time wallet features, 52,233 were marked finally resolved by the oracle, and for every resolved market with a recorded finalisation time, the stored resolution time equals that finalisation time.
+
+\subsection{Pitfalls in the public data}\label{sec:pitfalls}
+Four properties of the public interfaces each produced a spurious positive result in our early work.
+We list them because they are easy to miss and they all bias results in the same, favourable direction.
+\begin{enumerate}
+    \item \textbf{Position summaries are not point-in-time.} The positions endpoint reports a wallet's average entry price and realised profit as current aggregates. A position that was added to after a cutoff reports a blended price that includes later fills. All point-in-time wallet statistics must be rebuilt from the raw fill record.
+    \item \textbf{The reported outcome index is occasionally wrong.} For about 0.1\% of tokens the outcome index in the trade feed is wrong, which turns losses into wins. The outcome \emph{label} was correct for all 34.5 thousand tokens we checked, so we map each token to its outcome by matching the token identifier against the market's own token list.
+    \item \textbf{Price histories of resolved markets can be empty.} Requesting the full history of a resolved market returned no data, while explicit time windows of at most 14 days returned one-minute bars.
+    \item \textbf{Resolution inside the holding window turns the exit price into the payout.} A trade 30 minutes before resolution has a one-hour ``exit price'' of 0 or 1. Because the wallets we studied won more than half their bets, keeping such trades roughly doubled the apparent post-trade drift (from 1.3 to 2.4 cents per share). We drop trades within 48 hours of resolution from all price measurements.
+\end{enumerate}
+
+\section{Preliminary study: does following selected wallets work?}\label{sec:prelim}
+
+Before building the forecasting system we tested the simpler idea it replaced: identify skilled wallets from their history and follow their trades.
+This study used the platform's politics markets and the wallets on its politics leaderboard, with four walk-forward cutoffs (1 October 2025, 1 January, 1 April and 1 July 2026).
+At each cutoff, wallets were described using only fills and resolutions before the cutoff.
+They were then grouped by an arithmetic rule (``skilled'': edge per bet of at least 0.03 with a $t$-statistic of at least 2 on resolved markets) and, separately, by a large-language-model classifier that read a structured summary of each wallet's history (2,429 point-in-time classifications, no failures).
+Each group's subsequent taker buys of at least \$100 in markets that later resolved were followed after an entry delay.
+Returns are measured per share rather than in percent, and one market counts as one observation.
+Only taker trades can be copied in this way: a resting limit order fills when the price comes to it, so there is nothing to react to. This matters because 87.5\% of the fills of the wallets the classifier labelled informed were maker fills.
+
+\paragraph{Initial specification.}
+The first run used a 300-second entry delay, 1-hour and 24-hour exits, and a pre-specified bar of a market-clustered $t \ge 2$ in at least three of four folds.
+Neither selection rule reached it in any fold.
+A random sample of the same number of wallets from the same pool did better than the skilled group in the first fold (+0.046 against +0.022 per share over 24 hours).
+Of 52 group-by-fold cells, seven cleared $t \ge 2$, and none of them was the arithmetic ``skilled'' group or the model-labelled ``informed'' group. They included the full pool, the random group, and the wallets the language model labelled as noise or as market makers.
+A variance decomposition attributed 1.7 times more of the return variation to \emph{when} a trade happened than to \emph{which} group the wallet belonged to.
+
+\paragraph{Realistic latency.}
+An automated follower can react within a minute, so we re-ran the study with a 60-second delay and exits from 5 minutes to 24 hours.
+The move after a large taker buy lands within the first hour.
+Figure~\ref{fig:drift} shows the gross one-hour drift after excluding trades within 48 hours of resolution.
+The full pool of classifiable wallets moved price by 0.6 to 1.5 cents per share, the model-labelled ``informed'' group by 0.9 to 1.6 cents, and a random group of the same size by $-0.3$ to 1.3 cents.
+The same token measured over an hour twelve hours later, which the trade did not trigger, moved by at most 0.03 cents in absolute value ($|t| \le 1.4$ in every fold).
+Net of an assumed 1-cent round trip, only the full pool cleared $t \ge 2$ in three of four folds.
+The ordering \emph{full pool} $>$ \emph{selected} $>$ \emph{random} held in every fold.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_drift.pdf}
+\caption{Gross price drift in the hour after a taker buy of at least \$100, by wallet group and walk-forward fold, politics leaderboard wallets, 60-second entry delay, trades at least 48 hours from resolution, one observation per market. The placebo measures the same token over an hour starting 12 hours after the trade. The dashed line is the round-trip cost assumed in the study; measured costs (Table~\ref{tab:costs}) are higher.}
+\label{fig:drift}
+\end{figure}
+
+\paragraph{Generalisation and cost.}
+A later scan of 150 resolved markets per domain, using every wallet's taker orders of at least \$500 rather than leaderboard wallets, did not reproduce a politics effect ($+0.20$ cents, $t = 0.5$).
+Finance showed the largest drift among the four domains with enough activity ($+1.13$ cents, $t = 3.1$, 77 markets; placebo $-0.06$ cents).
+Because finance was chosen after this comparison, we treat its effect as exploratory.
+We then measured the cost of acting on it.
+Table~\ref{tab:costs} reports the round-trip cost of a \$500 position from six order-book snapshots of 508 live finance markets taken over 50 minutes, including both taker fees.
+Even on the most liquid Federal Reserve markets, the cost was about three times the drift.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Measured round-trip cost of a \$500 taker position, finance markets, 25 September 2026.}
+\label{tab:costs}
+\begin{tabular}{lr}
+\toprule
+Markets & Cost (cents per share) \\
+\midrule
+Most liquid Federal Reserve decision markets & 3.2--3.3 \\
+All markets priced 5--95\%, weighted by 7-day volume & 6.0 \\
+Median market priced 5--95\% & 11.3 \\
+\midrule
+One-hour drift after a large taker buy (for comparison) & 1.13 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Cost is the spread paid entering and exiting through the visible book plus the taker fee on both crossings. 508 markets, six snapshots over 50 minutes.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{What this motivated.}
+Selecting wallets on past performance did not improve on the unselected crowd, and reacting to flow after it printed cost more than it earned.
+If wallet information has value for forecasting, it would have to come from anticipating flow \emph{before} it arrives and from the whole population rather than a selected few.
+The rest of the paper tests that.
+
+\section{Forecasting design}\label{sec:design}
+
+\subsection{Cutoffs, universe and target}
+Cutoffs $T$ are every Monday at 00:00 UTC from 6 October 2025 to 14 September 2026.
+Features use only data at or before $T$; labels use the window $(T, T+7\text{d}]$.
+The forecast universe at $T$ is every finance market open at $T$ (2,657 to 3,824 per test cutoff) and every wallet with at least one finance fill in the 90 days before $T$ (about 207,000 at a typical cutoff).
+Choosing wallets from pre-$T$ activity avoids selecting on later behaviour.
+
+The registered target for market $m$ is the all-wallet thresholded net taker flow,
+\begin{equation}
+y_{m,T} = \sum_{w \,:\, G_{w,m,T} \ge \$10} N_{w,m,T},
+\end{equation}
+where $N_{w,m,T}$ is wallet $w$'s signed YES taker dollars in $m$ over the window and $G_{w,m,T}$ is its gross taker dollars.
+Markets with no activity keep $y = 0$ and stay in the cross-section.
+We use taker flow because it is the side of a trade that crosses the spread and pays to act.
+
+\subsection{Candidate pairs}
+Of roughly 600 million wallet--market pairs per week, more than 99.9\% are inactive.
+Following practice in recommender systems, a pair is scored only if it is a candidate: the wallet has traded the same market, another market in the same event, a market with the same question template, or is concentrated in the market's topic and the market is among the most traded in that topic.
+At the reference cutoff (3 August 2026), candidates covered 68\% of next week's taker dollars and 71\% of the summed absolute pair-level net flow.
+The rest came from markets listed after the cutoff (15\% of dollars), known wallets entering events they had not traded (11\%), and wallets with no finance trade in the prior 90 days (6\%).
+Across test cutoffs, the actual net flow of candidate pairs alone ranks markets against the all-wallet target with a Spearman correlation of about 0.79; this is a coverage diagnostic, not a ceiling.
+
+\subsection{Models}
+Table~\ref{tab:models} lists the models.
+The wallet-aware models predict, for each candidate pair, an entry probability $P_{w,m}$ and a signed conditional amount $E_{w,m}$, and sum their product:
+\begin{equation}
+\hat y_{m,T} = \sum_{w \in C_{m,T}} P_{w,m} \, E_{w,m},
+\end{equation}
+where $C_{m,T}$ is the candidate set.
+In W2, $P$ is a LightGBM classifier \citep{ke2017lightgbm} with isotonic calibration \citep{zadrozny2002} on four held-out training weeks, and $E$ is a LightGBM regression of signed net dollars on active pairs, trained on targets winsorised at the 0.5\% and 99.5\% quantiles.
+Features describe the wallet (activity over 7, 30 and 90 days, maker share, YES share, favourite share, average entry price, size quantiles, point-in-time win rate and edge on resolved markets, and a Federal Reserve easing/tightening lean), the market (price and its changes, recent taker volume and traders, days since listing and to end, event size, fee rate, tag, recent net flow) and the pair (prior position and fills in the market, activity in sibling and same-template markets, topic share, and the distance between the market price and the wallet's usual entry price).
+Training uses all active candidate pairs and a deterministic 1\% hash sample of inactive ones, reweighted.
+The market-only model M is a LightGBM regression of $y_{m,T}$ on market features alone.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Models compared.}
+\label{tab:models}
+\begin{tabular}{llc}
+\toprule
+ID & Description & Uses wallet information \\
+\midrule
+R0 & Last week's net flow continues & no \\
+M  & LightGBM on market features & no \\
+A  & W2's pair pipeline refit on market features only & no$^{a}$ \\
+R1 & Rules: entry rate by prior contact, last side, mean size & yes \\
+W1 & Logistic entry $\times$ linear amount & yes \\
+W2 & LightGBM entry (calibrated) $\times$ LightGBM amount & yes \\
+W2d & LightGBM direct signed-net regression & yes \\
+\midrule
+PW  & W2 blended with per-wallet models for heavy wallets & yes (exploratory) \\
+W2X & W2 plus cross-category trading history & yes (exploratory) \\
+PWX & PW on top of W2X & yes (exploratory) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item[a] A inherits the number of candidate pairs per market, which is wallet-derived.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Folds, metric and pass mark}
+Each test month is a fold.
+A fold trains on every cutoff whose label window ends before the month begins, which is the only purge needed because weekly windows do not overlap.
+May 2026 is a design fold used only to choose among W1, W2 and W2d and to set the exploratory variants' hyperparameters.
+June, July, August and September 2026 (16 cutoffs; September has two) are the test.
+
+The primary metric is the Spearman correlation across open markets between $\hat y_{m,T}$ and $y_{m,T}$, computed per cutoff and averaged with equal weight.
+Wallet information is declared useful only if the wallet model chosen on May beats the best non-wallet model of each fold (the maximum of R0, M and A) by at least $+0.05$ in pooled mean Spearman, with the 95\% confidence interval of the paired difference above zero under two resampling schemes:
+(i) an event bootstrap, in which events are drawn with replacement once per replicate and keep their weight across every cutoff, and
+(ii) a circular block bootstrap over test weeks with four-week blocks \citep{politis1992}.
+Each uses 1,000 replicates.
+The two intervals are separate checks; neither handles every dependence at once.
+The size of the bar was a judgement, not the output of a power calculation: we set it as the smallest gain that would justify forecasting from more than 200,000 wallets instead of from market features alone. It is about one seventh of the market-only model's test score, and larger than the per-cutoff variation between repeated runs of the same model (at most 0.02). The verdict does not depend on it: the observed difference also fails the weakest version of the test, a confidence interval excluding zero.
+
+\subsection{Pre-registration protocol}
+The plan was written to a dated document before any model was fitted on real data, and every later change was appended to a change log with its date and reason.
+The test-fold scorer refuses to run unless the wallet model it is given matches the one recorded from the design fold.
+W2 was chosen on May by the registered rule (May Spearman: W2 0.403, W2d 0.356, W1 0.255).
+On May the market-only model was already ahead (M 0.441); nothing was changed in response.
+The exploratory variants were added, specified and tuned on May while the test predictions of W2 existed but had not been scored.
+All four wallet-aware models were then scored on the test months in a single run.
+W2 is the only confirmatory comparison.
+An exploratory model that cleared the bar would have become a candidate for a new forward test; it could not have overturned a W2 failure.
+The plan was not deposited with an external registry, so the ordering of events rests on the document and its change log, which we release.
+
+\section{Results}\label{sec:results}
+
+\subsection{Primary test}
+Table~\ref{tab:primary} reports pooled test-period scores.
+W2 reaches 0.357 against 0.348 for M.
+The paired difference against the best non-wallet model of each fold is $+0.0060$, with 95\% intervals of
+$[-0.0054, +0.0184]$ under the event bootstrap and of $[-0.0036, +0.0144]$ under the block bootstrap.
+The bar is not met, and the registered verdict is ``no clear difference''.
+One test cutoff (3 August 2026) had been used to design the candidate rules; excluding it gives $+0.0057$.
+Figure~\ref{fig:percutoff} shows that W2 and the best non-wallet model track each other closely week by week, and that both beat simple flow persistence by a wide margin.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Pooled mean Spearman correlation between predicted and realised weekly net taker flow across open markets, 16 test cutoffs (June--September 2026).}
+\label{tab:primary}
+\begin{tabular}{lccl}
+\toprule
+Model & Spearman & vs.\ best non-wallet & Verdict \\
+\midrule
+W2 (confirmatory) & 0.357 & $+0.006$ & No clear difference \\
+W2X (exploratory) & 0.350 & $+0.001$ & No clear difference \\
+PW (exploratory)  & 0.326 & $-0.024$ & Worse \\
+PWX (exploratory) & 0.309 & $-0.040$ & Worse \\
+\midrule
+M (market only)   & 0.348 & -- & \\
+A (pipeline, market features) & 0.305 & -- & \\
+W2d (direct regression) & 0.249 & -- & \\
+W1 (logistic $\times$ linear) & 0.239 & -- & \\
+R0 (last week continues) & 0.227 & -- & \\
+R1 (rules) & 0.156 & -- & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Each comparison uses the non-wallet models from the same run as the wallet model. ``Worse'' means both confidence intervals lie below zero.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_per_cutoff.pdf}
+\caption{Spearman correlation per test cutoff between predicted and realised net taker flow across open finance markets. The best non-wallet model is M in June to August and A in September, as determined per fold.}
+\label{fig:percutoff}
+\end{figure}
+
+\paragraph{Exploratory variants.}
+Fitting individual models for the 514 to 892 wallets with at least 100 past entries and blending them with W2 (PW) lowered the score by 0.034 relative to the same run's W2.
+Adding each heavy wallet's trading history in all other Polymarket categories, built from more than 120 million additional fills, changed nothing (W2X, $-0.007$ relative to the same run's W2).
+Note that PW also received 66 extra weeks of history that W2 did not, so its result reflects per-wallet fitting and extra history together.
+
+\paragraph{Determinism.}
+Re-running W2 with identical inputs but an unpinned row order moved per-cutoff Spearman by 0.006 on average (maximum 0.020), comparable in size to the primary difference.
+The registered comparison uses the first, sealed run.
+
+\subsection{Wallet-level components}
+The registered pair-level checks passed in every test week.
+For entry, the precision--recall AUC was 0.217--0.239 against 0.007--0.011 for the rule ``traded this event before'', and 89--93\% of next week's actual traders in a market were among the model's top 100 candidates for that market, against 44--56\% for the rule.
+For direction, a separate side classifier reached a log-loss of 0.43--0.47 against 0.64--0.67 for the best rule.
+W2 also beat flow persistence (R0) in all four months.
+These are the results one would hope for from a system that ``knows the crowd'', and they did not carry over to the market forecast.
+
+\section{Why the aggregate fails: post-test diagnostics}\label{sec:diag}
+
+Everything in this section was done after the test scores were opened.
+It does not change the registered verdict, and its findings are hypotheses for future tests.
+
+\paragraph{The score is not a scoring artefact.}
+An independent implementation reproduced every per-cutoff Spearman value exactly and the bootstrap intervals bit for bit, and targets recomputed from the raw fill record matched in all 16 test weeks.
+
+\paragraph{Entry is calibrated; size is the weak link.}
+Over the test months the entry model expected 284,048 active pairs and 279,010 occurred ($+1.8\%$).
+Pairs that turned out to be large were given higher probabilities (median 0.226 in the top decile of realised size against 0.097 for the rest).
+The direction classifier that passed the registered check is, however, not the component that W2 sums.
+The market forecast uses the signed amount $E_{w,m}$, whose sign implies a side.
+On 239,514 directional active pairs (absolute net of at least \$10), the sign of $E_{w,m}$ was right 67.4\% of the time (65.7\% balanced).
+
+\paragraph{Baselines for the amount model's side.}
+Figure~\ref{fig:sign}(a) compares that accuracy with simple rules on the same pairs, each using only pre-cutoff data.
+Always predicting NO, the more common side, scores 57.8\%.
+Assuming that a market's net flow last week continues scores 58.0\%.
+Assuming that a wallet repeats its own previous side in the same market scores 58.0\% on the 117,695 pairs where it applies (the model scores 69.1\% on them); wallets frequently reverse a position they opened earlier.
+The strongest rule assigns each wallet the side of the majority of its prior finance positions; it scores 64.1\%.
+The model's margin over this habit rule is 3.3 percentage points (95\% CI 2.1 to 4.5, bootstrap over 13,783 markets), positive in every month but shrinking from 6.6 points in June to 0.8 in September.
+Weighted by dollars, the model is right 73.2\% of the time against 64.7\% for the habit rule.
+Panel (b) shows that accuracy rises from 51\% to 81\% across deciles of predicted size: the model is most often right where it expects large amounts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_sign.pdf}
+\caption{(a) Share of directional active wallet--market pairs (test months, $n = 239{,}514$) whose side is predicted correctly by the sign of W2's amount model and by simple rules that use only pre-cutoff data. (b) The amount model's sign accuracy by decile of its own predicted absolute amount. The dashed line marks 50\%.}
+\label{fig:sign}
+\end{figure}
+
+\paragraph{The money is concentrated.}
+Figure~\ref{fig:conc} shows that the largest 1\% of directional active pairs carried 59\% of their absolute net dollars, and the largest 10\% carried 87\%.
+A market's weekly flow is therefore often decided by a handful of wallet--market pairs, and the forecast depends on getting their size and side right.
+The amount model is calibrated in scale against the clipped target it was trained on (slope 1.02 when clipped realised net is regressed on the prediction), but it is about half the size of unclipped flow in its top decile, and roughly a quarter of the gross dollars in that decile go the other way.
+It does not separate, in advance, the pairs that will be large from those that will not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\linewidth]{fig_concentration.pdf}
+\caption{Concentration of realised absolute net taker flow across directional active wallet--market pairs in the test months, sorted from largest to smallest.}
+\label{fig:conc}
+\end{figure}
+
+\paragraph{Where the headroom is.}
+Table~\ref{tab:subst} replaces parts of W2's forecast with realised quantities.
+These substitutions use knowledge of which wallets actually traded, so they are diagnostics, not achievable forecasts.
+Holding the active pairs and the entry probabilities fixed and replacing the model's amounts with realised net amounts raises the score from 0.385 to 0.672.
+By contrast, restricting W2 to the pairs that became active, with its own amounts, raises it only from 0.356 to 0.385.
+Between 61\% and 77\% of W2's absolute forecast comes from the many candidate pairs that stay inactive; that part alone scores 0.337, close to M, which suggests that much of W2's ranking power is market-activity information that M also has.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Substitution diagnostics, pooled Spearman against the all-wallet target, test months.}
+\label{tab:subst}
+\begin{tabular}{lc}
+\toprule
+Market forecast & Spearman \\
+\midrule
+W2 as fitted, $\sum P E$ over all candidates & 0.356 \\
+\quad part from pairs that stayed inactive & 0.337 \\
+\quad part from pairs that became active & 0.385 \\
+Model amounts on pairs that became active, $\sum E$ & 0.426 \\
+Model entry $\times$ realised amounts on active pairs, $\sum P N$ & 0.672 \\
+Realised candidate net flow & 0.786 \\
+\midrule
+M (market only) & 0.348 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item All rows except the first use knowledge of which pairs were active, which is not available at the cutoff.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Other findings.}
+Winsorising the training target removed 26--58\% of each week's pair-level absolute net, yet clipped and raw targets rank markets almost identically (0.989--1.000), so clipping does not distort the evaluation; whether it hurts learning was not tested.
+In September, a secondary dollar-weighted direction score favoured M by a wide margin.
+The whole gap came from one Federal Reserve market (``hike 25 bps'', \$3.1 million of net buying in one week), in which the amount model gave several of the largest YES buyers negative amounts.
+Finally, an audit found three feature defects.
+The event-size feature counts sibling markets listed after the cutoff for 17--19\% of open markets, which is a potential leak mostly used by the market-only opponent.
+The price-fit feature mixes YES and NO prices for wallets that mostly buy NO.
+The sibling-flow feature sums YES flow across mutually exclusive outcomes.
+None was fixed before the test, and we cannot say in which direction they bias the comparison.
+
+\section{What this does not show}\label{sec:limits}
+
+\begin{itemize}
+    \item \textbf{That wallet information is useless.} The test concerns one target (weekly net taker flow), one model family and one domain. Wallet identity may help at shorter horizons, as \citet{ding2026identity} find on a different venue, or with a better amount model. A single controlled experiment on the amount model is the obvious next step, with predictions frozen before outcomes are known.
+    \item \textbf{Anything about profitability of the forecast.} Price, outcome and execution tests were planned only if the flow forecast passed. With W2 indistinguishable from M, a price signal would be attributable to market features, so they were not run.
+    \item \textbf{That skill does not persist.} \citet{gomezcram2026} find persistent skill; we find that following selected wallets does not beat the pool. The designs differ in four ways that make the results compatible. (i) Their persistence test splits events at random within the same period; ours is walk-forward in time. (ii) Their skill measure includes profits from supplying liquidity, which a follower cannot copy, and our selected wallets traded mostly as makers. (iii) They ask whether a group's contemporaneous order imbalance predicts outcomes and the next price change; we ask whether trading after a selected wallet's taker buy earns more than the drift of the whole pool, net of costs. (iv) Their sample predates trading fees; our costs were measured after fees were introduced. Persistent skill and profitable imitation are different claims, and our evidence speaks only to the second. Applying their classifier to our sample, as a feature of the flow forecast, was not done and is a natural next step.
+    \item \textbf{That our taker flags are verified against settlement.} Sides and taker flags come from the platform's trade records. We did not match them to on-chain settlement ourselves. \citet{dubach2026direction} finds that the side reported by a different public feed always agrees with the settled taker leg, which is reassuring but not a check of our source.
+    \item \textbf{Clean point-in-time metadata.} Market tags, fee rates and end dates come from the catalogue as of the end of the sample and are used for earlier cutoffs. There is no historical record to check them against.
+    \item \textbf{Generality.} All forecasting results are for Polymarket finance markets between June and September 2026. The finance domain was chosen after a comparison of domains (Section~\ref{sec:prelim}).
+    \item \textbf{Independent pre-registration.} The plan was internal and dated, not deposited with a registry.
+\end{itemize}
+
+\section{Conclusion}
+
+Public, account-level trade records make it possible to model each participant in a market, and the models we built do describe participants well: they know who is likely to trade next week and, to a lesser degree, on which side.
+Summed into a forecast of each market's net flow, they add nothing measurable to a model that sees only the market's own price and activity.
+The diagnostics point to the dollar amount and its sign for the few large positions that dominate weekly flow, which the wallet's history predicts only slightly better than its habitual side.
+For anyone building analytics on on-chain trade records, the practical lessons are to evaluate against market-only baselines rather than naive rules, to report wallet-level accuracy and market-level usefulness separately, and to treat the selection of ``smart'' wallets with suspicion until it survives delay, placebo and cost controls.
+
+\section*{Disclosures}
+
+\paragraph{Use of AI tools.}
+The author conceived the study, formulated its research questions and design, directed the data collection and analysis, and interpreted the results.
+Two kinds of AI tools were used.
+First, as a research instrument: wallet personas in the preliminary study (Section~\ref{sec:prelim}) were produced by a commercial language-model classifier (Jev, by TypeSafe), partly through a third-party endpoint serving the same model, and only aggregated wallet statistics were sent to it. These labels are not used as features in the forecasting models.
+Second, as an assistant: Claude (Anthropic), used through Claude Code, implemented software for data collection, modelling and evaluation under the author's direction, and assisted in drafting and editing the manuscript.
+The author reviewed the analyses and the final text and takes full responsibility for the content.
+
+\paragraph{Data and code availability.}
+All data come from Polymarket's public interfaces. We do not redistribute the raw trade records; the released code rebuilds the dataset from the public interfaces. Code, the dated evaluation plan with its change log, and the result files behind every table and figure are available at \url{https://github.com/rohanbeingsocial/polymarket-wallet-flow} (archived at Zenodo, DOI to be added).
+
+\paragraph{Ethics.}
+Wallets are pseudonymous. We report no wallet addresses or account names and make no claim about any individual.
+
+\paragraph{Conflicts of interest.}
+The author has no financial relationship with Polymarket or TypeSafe.
+
+\singlespacing
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Predicting one wallet's next trade minutes ahead}\label{app:staged}
+
+As a finer-grained follow-up, we asked whether a single active taker wallet's next trade could be predicted one to five minutes before it happens, using only the public fill record (and, for one wallet, one-minute prices of the underlying assets).
+The pass mark, fixed before any new wallet's result was seen, required at least 25\% of ``trade in this market in 1--5 minutes'' calls to come true at a call budget that catches at least 20\% of the wallet's trade starts, on an unseen month, while beating the best simple rule at the same budget.
+For the first wallet studied (1,018 trade starts across 178 markets), a classifier reached an ROC AUC of 0.89 but a precision of 0.2\% at 100 calls per day.
+Thirty-five percent of its trade starts followed another taker's fill in the same market within two seconds, and no single leader wallet preceded more than 4\% of them: its triggers are not visible a minute ahead in the fill record.
+A screen of 48 taker wallets found that the timing of a wallet's next trade in \emph{any} market is often predictable, but the market it will choose is not (the most recently traded market is right 8--22\% of the time).
+The best wallet reached about 3\% precision against the 25\% bar.
+No wallet met it.
+
+\end{document}

@@ -1,0 +1,39 @@
+[jul] fitted: {'iters': {'w2_entry': 196, 'w2_size': 358}, 'iters_run3': {'w2_entry': 196, 'w2_size': 358}, 'iters_run1': {'w2_entry': 206, 'w2_size': 295}, 'clip_bounds': (-12643.233322034659, 6730.486208499846), 'clip_bounds_run1': [-12643.233322034659, 6730.486208499846]}
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[jul] 2026-07-06: 5,123,827 pairs, 16,423 active, rss 769 MB
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[jul] 2026-07-13: 5,049,098 pairs, 18,012 active, rss 769 MB
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[jul] 2026-07-20: 5,184,678 pairs, 16,809 active, rss 769 MB
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[jul] 2026-07-27: 5,398,228 pairs, 19,642 active, rss 769 MB
+[jul] verification: max |recon - run3| 2.91e-11; {'seconds': 154.3, 'peak_rss_mb': 769}
+[aug] fitted: {'iters': {'w2_entry': 232, 'w2_size': 197}, 'iters_run3': {'w2_entry': 232, 'w2_size': 197}, 'iters_run1': {'w2_entry': 196, 'w2_size': 154}, 'clip_bounds': (-11989.2255573, 6525.476633999978), 'clip_bounds_run1': [-11989.2255573, 6525.476633999978]}
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[aug] 2026-08-03: 5,068,049 pairs, 13,990 active, rss 1095 MB
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[aug] 2026-08-10: 5,104,977 pairs, 14,297 active, rss 1095 MB
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[aug] 2026-08-17: 5,102,601 pairs, 13,071 active, rss 1095 MB
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[aug] 2026-08-24: 5,129,993 pairs, 14,327 active, rss 1095 MB
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[aug] 2026-08-31: 5,400,805 pairs, 15,379 active, rss 1095 MB
+[aug] verification: max |recon - run3| 1.46e-11; {'seconds': 322.2, 'peak_rss_mb': 1095}
+[sep] fitted: {'iters': {'w2_entry': 193, 'w2_size': 171}, 'iters_run3': {'w2_entry': 193, 'w2_size': 171}, 'iters_run1': {'w2_entry': 148, 'w2_size': 150}, 'clip_bounds': (-11872.511265750001, 6617.38165250002), 'clip_bounds_run1': [-11872.511265750001, 6617.38165250002]}
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[sep] 2026-09-07: 4,501,768 pairs, 16,850 active, rss 1189 MB
+D:\All Coding stuff\September\HackerHouseGoa2026\Project1\stage_c\diagnostics\reconstruct_w2.py:64: DeprecationWarning: fetch_record_batch() is deprecated, use to_arrow_reader() instead.
+  reader = con.execute(models.pair_sql([c], sample=False)).fetch_record_batch(models.BATCH)
+[sep] 2026-09-14: 4,565,250 pairs, 18,614 active, rss 1189 MB
+[sep] verification: max |recon - run3| 7.28e-12; {'seconds': 420.5, 'peak_rss_mb': 1189}

@@ -1,0 +1,165 @@
+{
+  "pairs": 239514,
+  "yes_share": 0.4223,
+  "all_pairs": {
+    "model_e": {
+      "n": 239514,
+      "acc": 0.6744,
+      "balanced": 0.657
+    },
+    "B0_always_no": {
+      "n": 239514,
+      "acc": 0.5777,
+      "balanced": 0.5
+    },
+    "B1_market_last_week_fallback_no": {
+      "n": 239514,
+      "acc": 0.5797,
+      "balanced": 0.5547
+    },
+    "B3_wallet_habit_fallback_no": {
+      "n": 239514,
+      "acc": 0.6413,
+      "balanced": 0.6259
+    },
+    "B4_own_market_else_habit_else_no": {
+      "n": 239514,
+      "acc": 0.6258,
+      "balanced": 0.6101
+    }
+  },
+  "subsets": {
+    "market_had_flow_last_week": {
+      "model_e": {
+        "n": 216319,
+        "acc": 0.6776,
+        "balanced": 0.6637
+      },
+      "B1": {
+        "n": 216319,
+        "acc": 0.5771,
+        "balanced": 0.5584
+      }
+    },
+    "wallet_traded_this_market_before": {
+      "model_e": {
+        "n": 117695,
+        "acc": 0.6912,
+        "balanced": 0.6747
+      },
+      "B2": {
+        "n": 117695,
+        "acc": 0.5796,
+        "balanced": 0.5554
+      }
+    },
+    "wallet_has_finance_history": {
+      "model_e": {
+        "n": 223561,
+        "acc": 0.6777,
+        "balanced": 0.657
+      },
+      "B3": {
+        "n": 223561,
+        "acc": 0.6541,
+        "balanced": 0.6425
+      }
+    },
+    "no_wallet_history": {
+      "model_e": {
+        "n": 15953,
+        "acc": 0.6283,
+        "balanced": 0.6278
+      },
+      "B0": {
+        "n": 15953,
+        "acc": 0.4628,
+        "balanced": 0.5
+      }
+    }
+  },
+  "per_fold": {
+    "jun": {
+      "model_e": {
+        "n": 77621,
+        "acc": 0.6727,
+        "balanced": 0.6598
+      },
+      "B4": {
+        "n": 77621,
+        "acc": 0.5871,
+        "balanced": 0.572
+      },
+      "B3": {
+        "n": 77621,
+        "acc": 0.6067,
+        "balanced": 0.592
+      }
+    },
+    "jul": {
+      "model_e": {
+        "n": 63342,
+        "acc": 0.6651,
+        "balanced": 0.6518
+      },
+      "B4": {
+        "n": 63342,
+        "acc": 0.6248,
+        "balanced": 0.6136
+      },
+      "B3": {
+        "n": 63342,
+        "acc": 0.6429,
+        "balanced": 0.6321
+      }
+    },
+    "aug": {
+      "model_e": {
+        "n": 65559,
+        "acc": 0.6921,
+        "balanced": 0.6657
+      },
+      "B4": {
+        "n": 65559,
+        "acc": 0.6646,
+        "balanced": 0.6438
+      },
+      "B3": {
+        "n": 65559,
+        "acc": 0.6749,
+        "balanced": 0.6543
+      }
+    },
+    "sep": {
+      "model_e": {
+        "n": 32992,
+        "acc": 0.6611,
+        "balanced": 0.6399
+      },
+      "B4": {
+        "n": 32992,
+        "acc": 0.6414,
+        "balanced": 0.6289
+      },
+      "B3": {
+        "n": 32992,
+        "acc": 0.6532,
+        "balanced": 0.6392
+      }
+    }
+  },
+  "gap_model_minus_B3": {
+    "point": 0.0331,
+    "ci95_market_clustered": [
+      0.0207,
+      0.0447
+    ],
+    "markets": 13783
+  },
+  "dollar_weighted": {
+    "model_e": 0.7317,
+    "B0": 0.5822,
+    "B3": 0.6468,
+    "B4": 0.6633
+  }
+}

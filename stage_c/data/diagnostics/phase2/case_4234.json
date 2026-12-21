@@ -1,0 +1,385 @@
+{
+ "what": "duplicate-row $ effect on checked markets + W2 inside market 4234 (reconstruction)",
+ "identical_rows_effect": [
+  {
+   "T": "2026-06-01",
+   "market_id": 3507,
+   "net_all_rows": 96909.00033216683,
+   "net_identical_rows_collapsed": 96909.00033216689,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -2.9103830456733704e-11,
+   "relative_net_change": -6.006424657560588e-16
+  },
+  {
+   "T": "2026-06-01",
+   "market_id": 4164,
+   "net_all_rows": -95463.25200606503,
+   "net_identical_rows_collapsed": -95463.25200606503,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -6.984919309616089e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-06-08",
+   "market_id": 1759,
+   "net_all_rows": 1746232.8929295717,
+   "net_identical_rows_collapsed": 1746232.8929295717,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 1.862645149230957e-08,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-06-08",
+   "market_id": 18368,
+   "net_all_rows": -333723.10455608286,
+   "net_identical_rows_collapsed": -333723.10455608286,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 1.7462298274040222e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-06-15",
+   "market_id": 1382,
+   "net_all_rows": 50255.57366010318,
+   "net_identical_rows_collapsed": 50255.5736601032,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 1.7462298274040222e-10,
+   "relative_net_change": -2.895582354066193e-16
+  },
+  {
+   "T": "2026-06-15",
+   "market_id": 3507,
+   "net_all_rows": 175562.0789938955,
+   "net_identical_rows_collapsed": 175562.07899389544,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 2.6775524020195007e-09,
+   "relative_net_change": 3.3155030543635425e-16
+  },
+  {
+   "T": "2026-06-22",
+   "market_id": 1382,
+   "net_all_rows": -76117.72641966594,
+   "net_identical_rows_collapsed": -76117.72641966594,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -2.6193447411060333e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-06-22",
+   "market_id": 3507,
+   "net_all_rows": 295417.0592419884,
+   "net_identical_rows_collapsed": 295417.0592419884,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 1.0477378964424133e-09,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-06-29",
+   "market_id": 1382,
+   "net_all_rows": 46048.16951855161,
+   "net_identical_rows_collapsed": 46048.1695185516,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 5.820766091346741e-11,
+   "relative_net_change": 1.580075319009615e-16
+  },
+  {
+   "T": "2026-06-29",
+   "market_id": 31458,
+   "net_all_rows": -55818.233872922276,
+   "net_identical_rows_collapsed": -55818.233872922276,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -3.637978807091713e-11,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-07-06",
+   "market_id": 1382,
+   "net_all_rows": 80280.23991823646,
+   "net_identical_rows_collapsed": 80280.23991823646,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 2.0372681319713593e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-07-06",
+   "market_id": 3507,
+   "net_all_rows": -426577.90372077515,
+   "net_identical_rows_collapsed": -426577.90372077504,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 1.3969838619232178e-08,
+   "relative_net_change": -2.7290518522294753e-16
+  },
+  {
+   "T": "2026-07-13",
+   "market_id": 4032,
+   "net_all_rows": 43044.83810158615,
+   "net_identical_rows_collapsed": 43044.83810158615,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 0.0,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-07-13",
+   "market_id": 53523,
+   "net_all_rows": -93975.24937649094,
+   "net_identical_rows_collapsed": -93975.24937649094,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 1.4551915228366852e-11,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-07-20",
+   "market_id": 4620,
+   "net_all_rows": 101395.94408031118,
+   "net_identical_rows_collapsed": 101395.94408031118,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -8.149072527885437e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-07-20",
+   "market_id": 53523,
+   "net_all_rows": -84897.27011692432,
+   "net_identical_rows_collapsed": -84897.27011692432,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 0.0,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-07-27",
+   "market_id": 1382,
+   "net_all_rows": 77394.04367217302,
+   "net_identical_rows_collapsed": 77394.04367217302,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 5.820766091346741e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-07-27",
+   "market_id": 4232,
+   "net_all_rows": -132873.62836900752,
+   "net_identical_rows_collapsed": -132873.62836900764,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 2.3283064365386963e-10,
+   "relative_net_change": 8.761356429857862e-16
+  },
+  {
+   "T": "2026-08-03",
+   "market_id": 3711,
+   "net_all_rows": -14401.407613614274,
+   "net_identical_rows_collapsed": -14401.40761361427,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -3.637978807091713e-12,
+   "relative_net_change": -2.5261272402654404e-16
+  },
+  {
+   "T": "2026-08-03",
+   "market_id": 52511,
+   "net_all_rows": 32177.276999753347,
+   "net_identical_rows_collapsed": 32177.276999753347,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 8.731149137020111e-11,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-08-10",
+   "market_id": 4232,
+   "net_all_rows": 345068.7385643879,
+   "net_identical_rows_collapsed": 345068.7385643885,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 2.3283064365386963e-10,
+   "relative_net_change": -1.6868424869674534e-15
+  },
+  {
+   "T": "2026-08-10",
+   "market_id": 53644,
+   "net_all_rows": -274890.86273647216,
+   "net_identical_rows_collapsed": -274890.86273647216,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -5.820766091346741e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-08-17",
+   "market_id": 4232,
+   "net_all_rows": 290041.9397157156,
+   "net_identical_rows_collapsed": 290041.9397157156,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -1.6298145055770874e-09,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-08-17",
+   "market_id": 38752,
+   "net_all_rows": 87991.33475840361,
+   "net_identical_rows_collapsed": 87991.33475840362,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -2.0372681319713593e-10,
+   "relative_net_change": -1.653789576930707e-16
+  },
+  {
+   "T": "2026-08-24",
+   "market_id": 1382,
+   "net_all_rows": 59960.65928564254,
+   "net_identical_rows_collapsed": 59960.65928564254,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 0.0,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-08-24",
+   "market_id": 52511,
+   "net_all_rows": 71138.87924537339,
+   "net_identical_rows_collapsed": 71138.87924537339,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 0.0,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-08-31",
+   "market_id": 1382,
+   "net_all_rows": 101057.45107740411,
+   "net_identical_rows_collapsed": 101057.45107740408,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 2.0372681319713593e-10,
+   "relative_net_change": 2.87992920328476e-16
+  },
+  {
+   "T": "2026-08-31",
+   "market_id": 52511,
+   "net_all_rows": 73557.4801871466,
+   "net_identical_rows_collapsed": 73557.4801871466,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 1.7462298274040222e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-09-07",
+   "market_id": 1382,
+   "net_all_rows": 126253.28359571009,
+   "net_identical_rows_collapsed": 126253.28359571009,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 2.6193447411060333e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-09-07",
+   "market_id": 3711,
+   "net_all_rows": 24067.415983161583,
+   "net_identical_rows_collapsed": 24067.415983161583,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": -1.4551915228366852e-11,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-09-14",
+   "market_id": 1382,
+   "net_all_rows": -154377.61295420208,
+   "net_identical_rows_collapsed": -154377.61295420208,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 6.984919309616089e-10,
+   "relative_net_change": 0.0
+  },
+  {
+   "T": "2026-09-14",
+   "market_id": 4234,
+   "net_all_rows": 3088098.381976366,
+   "net_identical_rows_collapsed": 3088098.381976365,
+   "identical_taker_rows_extra": 0,
+   "identical_taker_usd_extra": 7.450580596923828e-09,
+   "relative_net_change": 3.0158448968178184e-16
+  }
+ ],
+ "market_4234_2026_09_14": {
+  "recon_W2": -44944.417369566494,
+  "sealed_W2": -38860.88923798652,
+  "candidate_pairs": 66802,
+  "expected_active": 1177.2869308181128,
+  "actual_active": 1057,
+  "sum_pe_active_pairs": -66952.25873204331,
+  "sum_pe_inactive_pairs": 22007.841362476815,
+  "S1_sum_e_active": -25208.878077220783,
+  "S2_sum_p_net_active": 949320.9553875531,
+  "realised_cand_net": 2131622.455910321,
+  "directional_active": 1001,
+  "share_actual_yes": 0.45754245754245754,
+  "share_e_yes": 0.7232767232767233,
+  "sign_accuracy": 0.5344655344655345,
+  "usd_weighted_sign_accuracy": 0.6762139585773201,
+  "top10_realised_wallets": [
+   {
+    "wallet_id": 98644,
+    "p": 0.757,
+    "e": 1424.273,
+    "net": 737257.74
+   },
+   {
+    "wallet_id": 6242,
+    "p": 0.413,
+    "e": 2233.178,
+    "net": 315403.455
+   },
+   {
+    "wallet_id": 282431,
+    "p": 0.413,
+    "e": 121.691,
+    "net": 276762.4
+   },
+   {
+    "wallet_id": 204057,
+    "p": 0.261,
+    "e": -5040.808,
+    "net": 231720.091
+   },
+   {
+    "wallet_id": 10710,
+    "p": 0.579,
+    "e": -9112.04,
+    "net": -165145.808
+   },
+   {
+    "wallet_id": 51562,
+    "p": 0.413,
+    "e": -3030.882,
+    "net": 123453.854
+   },
+   {
+    "wallet_id": 67600,
+    "p": 0.279,
+    "e": -578.87,
+    "net": 108993.832
+   },
+   {
+    "wallet_id": 188443,
+    "p": 0.002,
+    "e": 978.028,
+    "net": 99501.316
+   },
+   {
+    "wallet_id": 299165,
+    "p": 0.007,
+    "e": 2314.811,
+    "net": 99045.97
+   },
+   {
+    "wallet_id": 26625,
+    "p": 0.005,
+    "e": 433.177,
+    "net": -97123.845
+   }
+  ]
+ },
+ "versions": {
+  "python": "3.10.4",
+  "duckdb": "1.5.0",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "scipy": "1.15.2",
+  "lightgbm": "4.6.0",
+  "sklearn": "1.6.1"
+ },
+ "resources": {
+  "seconds": 1.1,
+  "peak_rss_mb": 181
+ }
+}

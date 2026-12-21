@@ -1,0 +1,182 @@
+{
+ "may": {
+  "n30": {
+   "wallets": 2175,
+   "median_entries": 51.0,
+   "weeks_p10_p50_p90": [
+    6.0,
+    17.0,
+    40.0
+   ],
+   "events_p10_p50_p90": [
+    9.0,
+    20.0,
+    64.0
+   ],
+   "share_under_10_weeks": 0.224,
+   "share_under_10_events": 0.127,
+   "median_entries_per_event": 2.86
+  },
+  "n100": {
+   "wallets": 514,
+   "median_entries": 180.5,
+   "weeks_p10_p50_p90": [
+    8.0,
+    27.5,
+    62.69999999999999
+   ],
+   "events_p10_p50_p90": [
+    21.0,
+    53.0,
+    160.7
+   ],
+   "share_under_10_weeks": 0.125,
+   "share_under_10_events": 0.016,
+   "median_entries_per_event": 3.77
+  }
+ },
+ "jun": {
+  "n30": {
+   "wallets": 2761,
+   "median_entries": 49.0,
+   "weeks_p10_p50_p90": [
+    6.0,
+    16.0,
+    37.0
+   ],
+   "events_p10_p50_p90": [
+    7.0,
+    19.0,
+    63.0
+   ],
+   "share_under_10_weeks": 0.217,
+   "share_under_10_events": 0.181,
+   "median_entries_per_event": 3.0
+  },
+  "n100": {
+   "wallets": 620,
+   "median_entries": 176.5,
+   "weeks_p10_p50_p90": [
+    8.0,
+    27.0,
+    63.0
+   ],
+   "events_p10_p50_p90": [
+    20.0,
+    53.0,
+    160.10000000000002
+   ],
+   "share_under_10_weeks": 0.135,
+   "share_under_10_events": 0.021,
+   "median_entries_per_event": 3.81
+  }
+ },
+ "jul": {
+  "n30": {
+   "wallets": 3413,
+   "median_entries": 46.0,
+   "weeks_p10_p50_p90": [
+    7.0,
+    17.0,
+    35.0
+   ],
+   "events_p10_p50_p90": [
+    6.0,
+    17.0,
+    59.0
+   ],
+   "share_under_10_weeks": 0.182,
+   "share_under_10_events": 0.265,
+   "median_entries_per_event": 3.25
+  },
+  "n100": {
+   "wallets": 712,
+   "median_entries": 175.0,
+   "weeks_p10_p50_p90": [
+    8.0,
+    26.0,
+    63.89999999999998
+   ],
+   "events_p10_p50_p90": [
+    19.0,
+    52.0,
+    156.0
+   ],
+   "share_under_10_weeks": 0.131,
+   "share_under_10_events": 0.025,
+   "median_entries_per_event": 3.81
+  }
+ },
+ "aug": {
+  "n30": {
+   "wallets": 3716,
+   "median_entries": 46.0,
+   "weeks_p10_p50_p90": [
+    7.0,
+    18.0,
+    36.0
+   ],
+   "events_p10_p50_p90": [
+    6.0,
+    17.0,
+    61.0
+   ],
+   "share_under_10_weeks": 0.163,
+   "share_under_10_events": 0.267,
+   "median_entries_per_event": 3.28
+  },
+  "n100": {
+   "wallets": 796,
+   "median_entries": 178.5,
+   "weeks_p10_p50_p90": [
+    9.0,
+    26.0,
+    63.5
+   ],
+   "events_p10_p50_p90": [
+    19.0,
+    54.0,
+    165.0
+   ],
+   "share_under_10_weeks": 0.112,
+   "share_under_10_events": 0.02,
+   "median_entries_per_event": 3.75
+  }
+ },
+ "sep": {
+  "n30": {
+   "wallets": 4005,
+   "median_entries": 47.0,
+   "weeks_p10_p50_p90": [
+    8.0,
+    18.0,
+    37.0
+   ],
+   "events_p10_p50_p90": [
+    6.0,
+    18.0,
+    64.0
+   ],
+   "share_under_10_weeks": 0.153,
+   "share_under_10_events": 0.263,
+   "median_entries_per_event": 3.25
+  },
+  "n100": {
+   "wallets": 892,
+   "median_entries": 186.0,
+   "weeks_p10_p50_p90": [
+    9.0,
+    27.0,
+    63.0
+   ],
+   "events_p10_p50_p90": [
+    19.0,
+    57.0,
+    175.89999999999998
+   ],
+   "share_under_10_weeks": 0.102,
+   "share_under_10_events": 0.022,
+   "median_entries_per_event": 3.76
+  }
+ }
+}
