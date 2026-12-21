@@ -1,0 +1,28 @@
+{
+  "title": "Code and results for: Do Wallet Identities Forecast Order Flow? Pre-Registered Evidence from Polymarket",
+  "upload_type": "software",
+  "description": "Code, the dated evaluation plan with its change log, and the result files behind every table and figure of the working paper 'Do Wallet Identities Forecast Order Flow? Pre-Registered Evidence from Polymarket' (doi:10.5281/zenodo.25482196). Raw trade records and wallet addresses are not included; the code rebuilds the dataset from Polymarket's public API.",
+  "creators": [
+    {
+      "name": "Deogaonkar, Rohan",
+      "affiliation": "MIT World Peace University"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "prediction markets",
+    "order flow",
+    "market microstructure",
+    "wallet identity",
+    "pre-registration",
+    "Polymarket"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25482196",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
