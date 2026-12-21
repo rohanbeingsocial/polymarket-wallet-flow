@@ -1,5 +1,7 @@
 # Do Wallet Identities Forecast Order Flow? Pre-Registered Evidence from Polymarket
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25482196.svg)](https://doi.org/10.5281/zenodo.25482196)
+
 Code, evaluation plan and result files for the paper of the same name by Rohan Deogaonkar (`paper/main.pdf`).
 
 **Question.** Can wallet-level forecasts of who will trade, on which side and for how much, summed across wallets, predict weekly net taker flow on Polymarket's finance markets better than a model that sees only market features?
@@ -38,4 +40,4 @@ Code: MIT (`LICENSE`). Paper text and figures: CC BY 4.0. The vendored chart lib
 
 ## Citation
 
-> Deogaonkar, R. (2026). *Do Wallet Identities Forecast Order Flow? Pre-Registered Evidence from Polymarket.* Working paper.
+> Deogaonkar, R. (2026). *Do Wallet Identities Forecast Order Flow? Pre-Registered Evidence from Polymarket.* Working paper. https://doi.org/10.5281/zenodo.25482196
